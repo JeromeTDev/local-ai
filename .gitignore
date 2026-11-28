@@ -1,0 +1,25 @@
+# Secrets / lokale Konfiguration
+.env
+.env.*
+!.env.example
+
+# Lokale Daten und große Binaries
+models/
+ollama/
+open-webui/
+
+# Logs und PIDs
+*.log
+*.pid
+
+# Backups
+*.tgz
+*.tar.gz
+*.tar.zst
+backups/
+
+# Betriebssystem / Editor
+.DS_Store
+Thumbs.db
+*.swp
+*~

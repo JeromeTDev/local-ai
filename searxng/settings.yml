@@ -1,0 +1,19 @@
+use_default_settings: true
+
+general:
+  instance_name: "local search"
+
+server:
+  limiter: false
+  image_proxy: true
+  # Nur lokal erreichbar (Compose bindet bereits auf 127.0.0.1)
+  bind_address: "0.0.0.0"
+
+search:
+  safe_search: 0
+  formats:
+    - html
+    - json
+
+ui:
+  default_locale: "de"
