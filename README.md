@@ -15,6 +15,8 @@ machine – no cloud LLM, no API keys.
 > Model downloads and web search still need internet access. Only inference
 > and your data stay local.
 
+![Open WebUI running locally](screenshots/open-webui.webp)
+
 ## Stack
 
 | Service | Image | Local address | Role |
