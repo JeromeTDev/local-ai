@@ -32,7 +32,7 @@ All ports are published on loopback only.
 - Linux with Docker Engine and Docker Compose v2
 - AMD GPU supported by ROCm – tested with a **Radeon RX 9060 XT 16 GB**
   (`gfx1200`) on **Fedora 44**, Ollama 0.40.18 / ROCm 7.2
-- ~16 GB VRAM for 14B–20B models; CPU-only works if you remove the
+- ~16 GB VRAM for 12B–20B models; CPU-only works if you remove the
   `devices`/`group_add` entries, but is slow
 - Disk space for models (kept in `./models`)
 
@@ -56,7 +56,7 @@ admin.
 Pull models:
 
 ```bash
-docker compose exec ollama ollama pull qwen3:14b
+docker compose exec ollama ollama pull gemma4:12b
 docker compose exec ollama ollama pull nomic-embed-text
 ```
 
@@ -79,21 +79,31 @@ Settings live in [`docker-compose.yml`](docker-compose.yml):
 | `OLLAMA_NUM_PARALLEL` | `1` | Parallel requests (VRAM usage) |
 | `OLLAMA_KEEP_ALIVE` | `30m` | Keep the model loaded |
 | `OLLAMA_HOST` | `0.0.0.0:11434` | Listen address inside the container |
+| `OLLAMA_MAX_LOADED_MODELS` | `1` | Max models kept in VRAM |
+| `OLLAMA_NO_CLOUD` | `1` | Disable Ollama cloud features |
 | `OLLAMA_BASE_URL` | `http://ollama:11434` | Ollama URL for Open WebUI |
+| `ENABLE_PERSISTENT_CONFIG` | `true` | Store settings in the database |
+| `ENABLE_MEMORIES` | `true` | Enable Open WebUI memories |
+| `ENABLE_WEB_SEARCH` | `true` | Enable web search |
+| `WEB_SEARCH_ENGINE` | `searxng` | Search engine |
+| `WEB_SEARCH_RESULT_COUNT` | `10` | Results per search |
+| `ENABLE_OPENAI_API` | `false` | Disable the OpenAI-compatible API |
 | `SEARXNG_SECRET` | from `.env` | SearXNG session secret |
 
-The `ollama` service has **no restart policy** by default. Add
-`restart: unless-stopped` if the stack should come back after a reboot.
+All services use `restart: unless-stopped`, so the stack comes back after a
+reboot.
 
 ## Models for 16 GB VRAM
 
 | Model | Size | Use |
 | --- | --- | --- |
 | `qwen3:8b` | ~5 GB | quick smoke test |
-| `qwen3:14b` | ~9 GB | best all-rounder |
+| `gemma4:12b` | ~8 GB | **recommended** all-rounder |
 | `gpt-oss:20b` | ~12 GB | reasoning |
 | `nomic-embed-text` | ~0.3 GB | embeddings for RAG |
-| `dolphin3:8b` | ~5 GB | uncensored, weaker tool calling |
+
+`gemma4:12b` is the recommended default: ~8 GB, supports tools, vision and
+audio.
 
 ## GPU / ROCm
 
@@ -237,7 +247,7 @@ Alle Ports sind ausschließlich an Loopback gebunden.
 - Linux mit Docker Engine und Docker Compose v2
 - Von ROCm unterstützte AMD-GPU – getestet mit einer **Radeon RX 9060 XT
   16 GB** (`gfx1200`) auf **Fedora 44**, Ollama 0.40.18 / ROCm 7.2
-- ~16 GB VRAM für 14B–20B-Modelle; CPU-only funktioniert, wenn die
+- ~16 GB VRAM für 12B–20B-Modelle; CPU-only funktioniert, wenn die
   `devices`/`group_add`-Einträge entfernt werden, ist aber langsam
 - Speicherplatz für Modelle (liegen in `./models`)
 
@@ -262,7 +272,7 @@ Admin.
 Modelle laden:
 
 ```bash
-docker compose exec ollama ollama pull qwen3:14b
+docker compose exec ollama ollama pull gemma4:12b
 docker compose exec ollama ollama pull nomic-embed-text
 ```
 
@@ -285,22 +295,31 @@ Die Einstellungen stehen in [`docker-compose.yml`](docker-compose.yml):
 | `OLLAMA_NUM_PARALLEL` | `1` | Parallele Anfragen (VRAM-Bedarf) |
 | `OLLAMA_KEEP_ALIVE` | `30m` | Modell geladen halten |
 | `OLLAMA_HOST` | `0.0.0.0:11434` | Listen-Adresse im Container |
+| `OLLAMA_MAX_LOADED_MODELS` | `1` | Max. Modelle im VRAM |
+| `OLLAMA_NO_CLOUD` | `1` | Ollama-Cloud-Funktionen deaktivieren |
 | `OLLAMA_BASE_URL` | `http://ollama:11434` | Ollama-URL für Open WebUI |
+| `ENABLE_PERSISTENT_CONFIG` | `true` | Einstellungen in der Datenbank speichern |
+| `ENABLE_MEMORIES` | `true` | Open-WebUI-Memories aktivieren |
+| `ENABLE_WEB_SEARCH` | `true` | Websuche aktivieren |
+| `WEB_SEARCH_ENGINE` | `searxng` | Suchmaschine |
+| `WEB_SEARCH_RESULT_COUNT` | `10` | Treffer pro Suche |
+| `ENABLE_OPENAI_API` | `false` | OpenAI-kompatible API deaktivieren |
 | `SEARXNG_SECRET` | aus `.env` | Session-Secret für SearXNG |
 
-Der Dienst `ollama` hat standardmäßig **keine Restart-Policy**. Ergänze
-`restart: unless-stopped`, wenn der Stack nach einem Reboot automatisch
-starten soll.
+Alle Dienste nutzen `restart: unless-stopped`, starten also nach einem Reboot
+automatisch wieder.
 
 ## Modelle für 16 GB VRAM
 
 | Modell | Größe | Zweck |
 | --- | --- | --- |
 | `qwen3:8b` | ~5 GB | schneller Smoke-Test |
-| `qwen3:14b` | ~9 GB | bester Allrounder |
+| `gemma4:12b` | ~8 GB | **empfohlener** Allrounder |
 | `gpt-oss:20b` | ~12 GB | Reasoning |
 | `nomic-embed-text` | ~0,3 GB | Embeddings für RAG |
-| `dolphin3:8b` | ~5 GB | unzensiert, schwächeres Tool-Calling |
+
+`gemma4:12b` ist der empfohlene Default: ~8 GB, unterstützt Tools, Vision und
+Audio.
 
 ## GPU / ROCm
 
